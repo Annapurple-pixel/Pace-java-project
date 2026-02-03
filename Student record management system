@@ -1,0 +1,102 @@
+import java.util.Scanner;
+
+class Student {
+    int roll;
+    String name;
+    int marks;
+}
+
+public class StudentManagement {
+    static Student[] students = new Student[50];
+    static int count = 0;
+    static Scanner sc = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        int choice;
+
+        do {
+            System.out.println("\n--- Student Record Management System ---");
+            System.out.println("1. Add Student");
+            System.out.println("2. Display Students");
+            System.out.println("3. Search Student");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    addStudent();
+                    break;
+
+                case 2:
+                    displayStudents();
+                    break;
+
+                case 3:
+                    searchStudent();
+                    break;
+
+                case 4:
+                    System.out.println("Exiting program...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Try again.");
+            }
+        } while (choice != 4);
+    }
+
+    static void addStudent() {
+        students[count] = new Student();
+
+        System.out.print("Enter Roll Number: ");
+        students[count].roll = sc.nextInt();
+        sc.nextLine(); // clear buffer
+
+        System.out.print("Enter Name: ");
+        students[count].name = sc.nextLine();
+
+        System.out.print("Enter Marks: ");
+        students[count].marks = sc.nextInt();
+
+        count++;
+        System.out.println("Student added successfully!");
+    }
+
+    static void displayStudents() {
+        if (count == 0) {
+            System.out.println("No records to display.");
+            return;
+        }
+
+        System.out.println("\nRoll\tName\t\tMarks");
+        for (int i = 0; i < count; i++) {
+            System.out.println(
+                students[i].roll + "\t" +
+                students[i].name + "\t\t" +
+                students[i].marks
+            );
+        }
+    }
+
+    static void searchStudent() {
+        System.out.print("Enter roll number to search: ");
+        int roll = sc.nextInt();
+
+        boolean found = false;
+        for (int i = 0; i < count; i++) {
+            if (students[i].roll == roll) {
+                System.out.println("\nStudent Found!");
+                System.out.println("Roll: " + students[i].roll);
+                System.out.println("Name: " + students[i].name);
+                System.out.println("Marks: " + students[i].marks);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Student not found.");
+        }
+    }
+}
